@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OJSDef — Project Content Draft</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020617;
+    --surface: #0d1526;
+    --surface2: #111d35;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #0070f3;
+    --accent3: #00ff9d;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'Share Tech Mono', monospace;
+    --heading: 'Rajdhani', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.7;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    padding: 60px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 60px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  header h1 {
+    font-family: var(--heading);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  header h1 span { color: var(--accent); }
+
+  header p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  /* SECTION */
+  section {
+    margin-bottom: 72px;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  h2 {
+    font-family: var(--heading);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+
+  p { margin-bottom: 16px; color: var(--text); font-size: 15px; }
+
+  /* PARTNER CARD */
+  .partner-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 32px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .partner-logo {
+    width: 80px;
+    height: 80px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    text-align: center;
+    padding: 8px;
+  }
+
+  .partner-info h3 {
+    font-family: var(--heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .partner-info p { margin-bottom: 12px; font-size: 14px; }
+
+  .partner-link {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .partner-link:hover { border-color: var(--accent); background: rgba(0,212,255,0.05); }
+
+  /* PROBLEM CARDS */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .problem-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .problem-num {
+    font-family: var(--mono);
+    font-size: 28px;
+    color: var(--border);
+    font-weight: bold;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .problem-card h4 {
+    font-family: var(--heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .problem-card p { font-size: 13.5px; margin: 0; }
+
+  /* GOALS BOX */
+  .goals-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .goals-box::before {
+    content: 'GOALS';
+    position: absolute;
+    top: -1px; right: 24px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 2px 10px;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .goals-box p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .goals-box strong { color: var(--accent3); }
+
+  /* SOLUTION */
+  .solution-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+  }
+
+  /* FEATURES */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+
+  .feature-card:hover { border-color: var(--accent); }
+
+  .feature-icon {
+    width: 40px; height: 40px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .feature-card h4 {
+    font-family: var(--heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .feature-card p { font-size: 13.5px; margin: 0; }
+
+  /* TECH ARCHITECTURE */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .tech-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .tech-item:hover { border-color: var(--accent2); }
+
+  .tech-icon { font-size: 28px; margin-bottom: 10px; }
+
+  .tech-item h4 {
+    font-family: var(--heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .tech-item span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* TEAM GRID */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .team-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .team-card:hover { border-color: var(--accent); }
+
+  .avatar {
+    width: 64px; height: 64px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .team-card h4 {
+    font-family: var(--heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .role-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--bg);
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  .role-fe { background: var(--accent); }
+  .role-be { background: #7c3aed; }
+  .role-qa { background: var(--accent3); color: #000; }
+  .role-devops { background: #f59e0b; color: #000; }
+
+  .nim {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* DEMO */
+  .youtube-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #000;
+  }
+
+  .youtube-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .demo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .demo-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .demo-thumbnail {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 50%, #071020 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .demo-thumbnail::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .demo-thumbnail::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,212,255,0.08) 0%, transparent 70%);
+  }
+
+  .play-btn {
+    width: 72px; height: 72px;
+    background: rgba(0,212,255,0.15);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    z-index: 2;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .demo-card:hover .play-btn {
+    background: rgba(0,212,255,0.25);
+    transform: scale(1.08);
+  }
+
+  .play-btn svg {
+    width: 28px; height: 28px;
+    fill: var(--accent);
+    margin-left: 4px;
+  }
+
+  .demo-info {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .demo-info h4 {
+    font-family: var(--heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .demo-info span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .demo-open-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: border-color 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .demo-card:hover .demo-open-btn {
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  /* SCREENSHOTS */
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .screenshot-grid .screenshot-item:first-child {
+    grid-column: span 3;
+  }
+
+  .screenshot-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .screenshot-item:hover { border-color: var(--accent2); }
+
+  .screenshot-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--muted);
+    height: 100%;
+    width: 100%;
+  }
+
+  .screenshot-placeholder svg {
+    width: 32px; height: 32px;
+    opacity: 0.3;
+  }
+
+  .screenshot-placeholder span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    opacity: 0.4;
+  }
+
+  .screenshot-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .screenshot-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(2,6,23,0.85));
+    padding: 20px 14px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* FOOTER NOTE */
+  .footer-note {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  em {
+    color: var(--accent3);
+    font-style: normal;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <span class="tag">// Capstone Project · FILKOM UB · 2026</span>
+    <h1>OJSDef — <span>OJS Integrated</span><br>Security Scanner</h1>
+    <p>Platform keamanan siber terintegrasi untuk mendeteksi, menganalisis, dan memitigasi ancaman pada instalasi Open Journal Systems (OJS).</p>
+  </header>
+
+  <!-- PARTNER PROFILE -->
+  <section>
+    <div class="section-label">Partner Profile</div>
+    <h2>SecLab Indonesia</h2>
+    <div class="partner-card">
+      <img src="logo.png" alt="SecLab Indonesia" style="width:80px;height:80px;object-fit:contain;border-radius:8px;">
+      <div class="partner-info">
+        <h3>SecLab Indonesia</h3>
+        <p>SecLab Indonesia adalah perusahaan riset, edukasi, dan layanan advisory di bidang keamanan siber yang berdiri sejak 2018. Dipimpin oleh Harry Adinanta, Ahmad Muammar, dan Arif Dewantoro — tim inti yang telah aktif membantu berbagai organisasi mengamankan aset informasi mereka sejak 2010. SecLab berperan sebagai mitra domain expert dalam pengembangan OJSDef, memberikan konteks keamanan nyata terhadap ekosistem Open Journal Systems yang digunakan luas oleh perguruan tinggi di Indonesia.</p>
+        <a href="https://seclab.id" class="partner-link" target="_blank">seclab.id →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM STATEMENT -->
+  <section>
+    <div class="section-label">Problem Statement</div>
+    <h2>Masalah yang Ditemukan</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-num">01</div>
+        <h4>Kerentanan OJS Tak Terdeteksi</h4>
+        <p>Banyak instalasi OJS di perguruan tinggi Indonesia berjalan tanpa audit keamanan rutin, sehingga celah seperti outdated plugin, konfigurasi lemah, dan eksploitasi aktif tidak terdeteksi hingga terjadi insiden.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">02</div>
+        <h4>Defacement & Injeksi Konten Ilegal</h4>
+        <p>OJS menjadi target empuk aksi defacement dan injeksi konten ilegal (judi online, phishing) yang merusak reputasi institusi dan integritas jurnal ilmiah yang dipublikasikan.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">03</div>
+        <h4>Tidak Ada Standar Penilaian Risiko</h4>
+        <p>Pengelola jurnal tidak memiliki alat untuk menilai seberapa kritis suatu kerentanan. Tanpa scoring berbasis standar industri, prioritas perbaikan menjadi tidak terarah.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">04</div>
+        <h4>Laporan Teknis Sulit Dipahami</h4>
+        <p>Temuan keamanan dari tools generik menghasilkan laporan teknis dalam bahasa Inggris yang sulit disampaikan kepada pemangku kepentingan non-teknis di institusi pendidikan Indonesia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section>
+    <div class="section-label">Goals</div>
+    <h2>Tujuan Proyek</h2>
+    <div class="goals-box">
+      <p>Proyek ini bertujuan untuk mengembangkan platform keamanan terintegrasi yang mampu melakukan <em>deteksi kerentanan dua arah</em> pada instalasi OJS — baik secara internal melalui plugin PHP maupun secara eksternal melalui pemindaian otomatis — dengan penilaian risiko berbasis standar <em>CVSS v3</em>, serta menghasilkan <em>laporan audit komprehensif dalam Bahasa Indonesia</em> yang dapat langsung digunakan oleh tim teknis maupun manajemen institusi untuk pengambilan keputusan keamanan yang tepat dan terukur.</p>
+    </div>
+  </section>
+
+  <!-- SOLUSI -->
+  <section>
+    <div class="section-label">Solusi</div>
+    <h2>Pendekatan OJSDef</h2>
+    <div class="solution-box">
+      <p>Untuk menjawab tantangan keamanan OJS yang ada, kami mengembangkan <strong>OJSDef</strong> — sebuah platform SaaS keamanan terintegrasi yang menggabungkan dua vektor audit secara bersamaan. <strong>Audit internal</strong> dilakukan melalui plugin PHP yang dipasang langsung pada instalasi OJS target, memungkinkan pemindaian mendalam dari dalam sistem. <strong>Audit eksternal</strong> dilakukan oleh bot OJSDef yang secara aktif menganalisis permukaan serangan dari luar, termasuk deteksi konten ilegal, defacement, dan celah yang terekspos ke publik.</p>
+      <p>Setiap temuan diproses melalui mesin <strong>Risk Scoring berbasis CVSS v3</strong> untuk menghasilkan penilaian risiko yang akurat dan terstruktur. Seluruh hasil audit dikompilasi menjadi <strong>laporan PDF dalam Bahasa Indonesia</strong> lengkap dengan panduan perbaikan, sehingga pengelola jurnal dapat langsung mengambil tindakan tanpa hambatan bahasa teknis.</p>
+    </div>
+  </section>
+
+  <!-- MAIN FEATURES -->
+  <section>
+    <div class="section-label">Main Feature</div>
+    <h2>Fitur Utama</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h4>Audit Dua Arah</h4>
+        <p>Pemindaian internal via plugin PHP yang terpasang di OJS target, dikombinasikan dengan audit eksternal via bot OJSDef, memberikan cakupan deteksi yang komprehensif dari dua sisi sekaligus.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h4>Risk Scoring CVSS v3</h4>
+        <p>Setiap kerentanan yang ditemukan dinilai menggunakan standar CVSS v3 (Common Vulnerability Scoring System) sehingga tim IT dapat memprioritaskan perbaikan secara akurat berdasarkan tingkat keparahan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h4>Laporan PDF Bahasa Indonesia</h4>
+        <p>Laporan audit lengkap dihasilkan dalam format PDF berbahasa Indonesia, mencakup daftar temuan, skor risiko, dan panduan perbaikan yang siap dibagikan kepada manajemen institusi.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h4>Deteksi Konten Ilegal</h4>
+        <p>Sistem secara aktif mendeteksi injeksi konten ilegal seperti judi online dan phishing yang sering menyusup ke instalasi OJS yang tidak terjaga, serta memberikan alert secara real-time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h4>Notifikasi Telegram & Email</h4>
+        <p>Alert otomatis dikirimkan via Telegram dan Email ketika ditemukan ancaman baru atau perubahan status keamanan pada target yang dipantau, memungkinkan respons insiden yang cepat.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h4>Multi-Target Monitoring</h4>
+        <p>Paket Enterprise mendukung pemantauan puluhan instalasi OJS sekaligus dari satu dashboard terpusat, ideal untuk perguruan tinggi dengan banyak jurnal aktif yang dikelola.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY ARCHITECTURE -->
+  <section>
+    <div class="section-label">Technology Architecture</div>
+    <h2>Tumpukan Teknologi</h2>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <div class="tech-icon">⚛️</div>
+        <h4>Next.js</h4>
+        <span>Frontend Framework</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🎨</div>
+        <h4>Tailwind CSS</h4>
+        <span>Styling</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🟢</div>
+        <h4>Node.js</h4>
+        <span>Backend Runtime</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🐘</div>
+        <h4>PHP Plugin</h4>
+        <span>Internal Scanner</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🗄️</div>
+        <h4>PostgreSQL</h4>
+        <span>Database</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🐳</div>
+        <h4>Docker</h4>
+        <span>Containerization</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">▲</div>
+        <h4>Vercel</h4>
+        <span>Deployment</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">📡</div>
+        <h4>Telegram API</h4>
+        <span>Notifikasi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET THE TEAM -->
+  <section>
+    <div class="section-label">Meet Our Team</div>
+    <h2>Tim Pengembang</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar">DS</div>
+        <h4>Dama Saputra Ganatha</h4>
+        <div><span class="role-badge role-qa">QA Engineer</span></div>
+        <div class="nim">235150407111024</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">MH</div>
+        <h4>Muhammad Habib</h4>
+        <div><span class="role-badge role-qa">QA Engineer</span></div>
+        <div class="nim">235150407111040</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">FD</div>
+        <h4>Faris Dian Pradipta</h4>
+        <div><span class="role-badge role-fe">Frontend Dev</span></div>
+        <div class="nim">235150200111068</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">MR</div>
+        <h4>Muchammad Ryan Afif</h4>
+        <div><span class="role-badge role-be">Backend Dev</span></div>
+        <div class="nim">235150301111008</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">AT</div>
+        <h4>M. Alfian Taftazani</h4>
+        <div><span class="role-badge role-devops">DevOps</span></div>
+        <div class="nim">225150300111007</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">FS</div>
+        <h4>Fiony Safa Ananda</h4>
+        <div><span class="role-badge role-fe">Frontend Dev</span></div>
+        <div class="nim">235150701111053</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">ED</div>
+        <h4>Eriza Dinda Febriana</h4>
+        <div><span class="role-badge role-fe">Frontend Dev</span></div>
+        <div class="nim">235150707111047</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">ZR</div>
+        <h4>M. Zulfikar Raditya W.</h4>
+        <div><span class="role-badge role-be">Backend Dev</span></div>
+        <div class="nim">235150201111034</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO VIDEO -->
+  <section>
+    <div class="section-label">Demo</div>
+    <h2>Demo Aplikasi</h2>
+    <div class="youtube-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/Gad_IxACCdo"
+        title="OJSDef — Demo Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section>
+    <div class="section-label">Screenshots</div>
+    <h2>Tampilan Aplikasi</h2>
+    <div class="screenshot-grid">
+      <div class="screenshot-item">
+        <img src="landing.png" alt="Landing Page">
+        <div class="screenshot-label">Landing</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="dashboard.png" alt="Dashboard">
+        <div class="screenshot-label">Dashboard</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="Target.png" alt="Target">
+        <div class="screenshot-label">Target</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="addtarget.png" alt="Add Target">
+        <div class="screenshot-label">Add Target</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="scanning.png" alt="Scanning">
+        <div class="screenshot-label">Scanning</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="riskscoring.png" alt="Risk Scoring">
+        <div class="screenshot-label">Risk Scoring</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="report.png" alt="Report">
+        <div class="screenshot-label">Report</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    © 2026 OJSDef · FILKOM Universitas Brawijaya · Capstone Project
+  </div>
+
+</div>
+</body>
+</html>
